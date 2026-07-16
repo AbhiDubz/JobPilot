@@ -1,3 +1,4 @@
 requests>=2.31
+flask>=3.0
 # Optional: only needed for the 'linkedin' (Apify) source
 apify-client>=1.7

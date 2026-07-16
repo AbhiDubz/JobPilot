@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobPilot — find your next role</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-soft: #12151d;
+      --surface: #171b24;
+      --surface-2: #1d2230;
+      --border: #262c3a;
+      --text: #e7eaf0;
+      --text-dim: #9aa3b2;
+      --text-faint: #6b7385;
+      --accent: #6d7cff;
+      --accent-2: #33d6a6;
+      --accent-glow: rgba(109, 124, 255, .35);
+      --radius: 14px;
+      --shadow: 0 10px 40px -12px rgba(0, 0, 0, .6);
+    }
+    [data-theme="light"] {
+      --bg: #f6f7fb; --bg-soft: #eef0f6; --surface: #ffffff; --surface-2: #f4f5fa;
+      --border: #e3e6ef; --text: #1a1d26; --text-dim: #5a6172; --text-faint: #8a90a0;
+      --accent-glow: rgba(109, 124, 255, .18); --shadow: 0 10px 30px -14px rgba(20, 25, 45, .25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      min-height: 100%;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(600px circle at 15% -5%, var(--accent-glow), transparent 55%),
+        radial-gradient(500px circle at 90% 0%, rgba(51, 214, 166, .12), transparent 50%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+
+    header.nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+    .brand .mark {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-size: 18px; box-shadow: 0 6px 18px -6px var(--accent-glow);
+    }
+    .brand small { display: block; font-weight: 400; font-size: 11px; color: var(--text-faint); letter-spacing: .02em; }
+    .theme-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-dim);
+      width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 17px;
+      transition: .15s; display: grid; place-items: center;
+    }
+    .theme-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    .hero { text-align: center; padding: 48px 0 34px; }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 46px); font-weight: 700; letter-spacing: -.03em; line-height: 1.08;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--text-dim); margin-top: 14px; font-size: 16px; }
+
+    .search {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 14px; margin: 0 auto; max-width: 900px;
+      display: grid; grid-template-columns: 2fr 1.4fr 1fr auto; gap: 10px;
+    }
+    .field { position: relative; }
+    .field .ic { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-faint); font-size: 15px; pointer-events: none; }
+    .search input, .search select {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 13px 14px 13px 38px; font-size: 14px; font-family: inherit;
+      transition: .15s; outline: none;
+    }
+    .search select { padding-left: 38px; cursor: pointer; appearance: none; }
+    .search input:focus, .search select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .search input::placeholder { color: var(--text-faint); }
+    .btn-go {
+      background: linear-gradient(135deg, var(--accent), #5566ff); color: #fff; border: none;
+      border-radius: 10px; padding: 0 26px; font-size: 14px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; transition: .15s; white-space: nowrap;
+    }
+    .btn-go:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-go:active { transform: translateY(0); }
+    .btn-go:disabled { opacity: .6; cursor: default; transform: none; }
+
+    .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 18px auto 0; max-width: 900px; }
+    .chip {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-dim);
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; cursor: pointer; transition: .15s;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+
+    .status { text-align: center; color: var(--text-dim); font-size: 14px; margin: 30px 0 4px; min-height: 20px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; transition: .18s; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); opacity: 0; transition: .18s;
+    }
+    .card:hover::after { opacity: 1; }
+    .card h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+    .co { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; display: grid; place-items: center;
+      font-size: 13px; font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .co .meta { font-size: 13px; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--text-faint); }
+    .meta-row span { display: inline-flex; align-items: center; gap: 5px; }
+    .salary { color: var(--accent-2); font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim); font-size: 11px; padding: 3px 9px; border-radius: 6px; }
+    .card a.apply {
+      margin-top: auto; text-align: center; text-decoration: none; color: var(--accent);
+      border: 1px solid var(--border); border-radius: 9px; padding: 9px; font-size: 13px; font-weight: 600; transition: .15s;
+    }
+    .card a.apply:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .skeleton { pointer-events: none; }
+    .skeleton .sk { background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%); background-size: 200% 100%; animation: sh 1.3s infinite; border-radius: 6px; }
+    @keyframes sh { to { background-position: -200% 0; } }
+    .sk.h { height: 18px; width: 80%; } .sk.m { height: 13px; width: 55%; } .sk.l { height: 34px; width: 100%; margin-top: auto; }
+
+    .empty { text-align: center; padding: 70px 20px; color: var(--text-dim); }
+    .empty .big { font-size: 44px; margin-bottom: 14px; }
+    .empty h2 { font-weight: 600; color: var(--text); margin-bottom: 6px; }
+
+    footer { text-align: center; color: var(--text-faint); font-size: 12.5px; margin-top: 60px; }
+    footer code { background: var(--surface); padding: 2px 7px; border-radius: 5px; border: 1px solid var(--border); }
+
+    @media (max-width: 720px) { .search { grid-template-columns: 1fr 1fr; } .btn-go { grid-column: 1 / -1; justify-content: center; padding: 13px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand">
+        <span class="mark">✈</span>
+        <div>JobPilot<small>job posting scraper</small></div>
+      </div>
+      <button class="theme-btn" id="theme" title="Toggle theme">◐</button>
+    </header>
+
+    <section class="hero">
+      <h1>Find your next role,<br /><span class="grad">without the tab overload</span></h1>
+      <p>Search live job boards from one place. Results below in seconds.</p>
+    </section>
+
+    <form class="search" id="form" autocomplete="off">
+      <div class="field">
+        <span class="ic">⌕</span>
+        <input id="query" placeholder="Job title or keyword — e.g. python developer" value="python developer" />
+      </div>
+      <div class="field">
+        <span class="ic">⌖</span>
+        <input id="location" placeholder="Location — e.g. remote" value="remote" />
+      </div>
+      <div class="field">
+        <span class="ic">▤</span>
+        <select id="source">
+          {% for s in sources %}<option value="{{ s }}"{% if s == 'remoteok' %} selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+      </div>
+      <button class="btn-go" type="submit" id="go">Search <span>→</span></button>
+    </form>
+
+    <div class="chips" id="chips"></div>
+    <div class="status" id="status"></div>
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty">
+      <div class="big">🧭</div>
+      <h2>Ready when you are</h2>
+      <p>Enter a keyword and hit search to pull live postings.</p>
+    </div>
+
+    <footer>Powered by the JobPilot scraper · same engine as <code>python -m jobpilot.cli</code></footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const grid = $('grid'), status = $('status'), empty = $('empty');
+    const suggestions = ['data engineer', 'react', 'product designer', 'devops', 'machine learning'];
+
+    $('chips').innerHTML = suggestions.map(s => `<button type="button" class="chip">${s}</button>`).join('');
+    document.querySelectorAll('.chip').forEach(c =>
+      c.addEventListener('click', () => { $('query').value = c.textContent; $('form').requestSubmit(); }));
+
+    $('theme').addEventListener('click', () => {
+      const el = document.documentElement;
+      el.dataset.theme = el.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+
+    const esc = (s) => (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const initials = (n) => (n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+    function skeletons() {
+      empty.style.display = 'none';
+      grid.innerHTML = Array.from({ length: 6 }).map(() =>
+        `<div class="card skeleton"><div class="sk h"></div><div class="sk m"></div><div class="sk m"></div><div class="sk l"></div></div>`).join('');
+    }
+
+    function render(jobs) {
+      if (!jobs.length) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        empty.innerHTML = '<div class="big">🔍</div><h2>No matches</h2><p>Try a broader keyword or a different source.</p>';
+        return;
+      }
+      empty.style.display = 'none';
+      grid.innerHTML = jobs.map(j => {
+        const tags = (j.tags || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
+        return `<div class="card">
+          <h3>${esc(j.title) || 'Untitled role'}</h3>
+          <div class="co">
+            <div class="avatar">${esc(initials(j.company))}</div>
+            <div class="meta">${esc(j.company) || 'Unknown company'}</div>
+          </div>
+          <div class="meta-row">
+            ${j.location ? `<span>⌖ ${esc(j.location)}</span>` : ''}
+            ${j.salary ? `<span class="salary">$ ${esc(j.salary.replace(/\$/g,''))}</span>` : ''}
+            <span>▤ ${esc(j.source)}</span>
+          </div>
+          ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+          ${j.url ? `<a class="apply" href="${esc(j.url)}" target="_blank" rel="noopener">View posting →</a>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    $('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const query = $('query').value.trim();
+      if (!query) return;
+      $('go').disabled = true;
+      status.textContent = 'Scraping live postings…';
+      skeletons();
+      const params = new URLSearchParams({ query, location: $('location').value.trim(), source: $('source').value, limit: 30 });
+      try {
+        const res = await fetch('/api/search?' + params);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Search failed');
+        status.textContent = `${data.count} result${data.count === 1 ? '' : 's'} for “${query}”`;
+        render(data.jobs);
+      } catch (err) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        empty.innerHTML = `<div class="big">⚠</div><h2>Something went wrong</h2><p>${esc(err.message)}</p>`;
+        status.textContent = '';
+      } finally {
+        $('go').disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
