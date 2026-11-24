@@ -2,13 +2,15 @@
 
 LinkedIn blocks direct scraping, so this delegates to the Apify actor
 ``crawlworks/linkedin-jobs-scraper``. It only runs if an API token is present
-in the ``APIFY_API_TOKEN`` environment variable — never hardcode the token.
+in ``APIFY_API_TOKEN`` (environment variable or the project's ``.env`` file).
+Never hardcode the token.
 
     pip install apify-client
-    export APIFY_API_TOKEN=apify_api_xxx   # PowerShell: $env:APIFY_API_TOKEN="..."
+    echo 'APIFY_API_TOKEN=apify_api_xxx' >> .env
 """
 from __future__ import annotations
 
+import importlib.util
 import os
 from collections.abc import Iterable
 
@@ -25,24 +27,23 @@ class LinkedInApifySource(JobSource):
     def __init__(self, token: str | None = None) -> None:
         self.token = token or os.environ.get("APIFY_API_TOKEN", "")
 
+    def setup_problem(self) -> str:
+        if not self.token:
+            return "Add APIFY_API_TOKEN to a .env file in the project folder."
+        if importlib.util.find_spec("apify_client") is None:
+            return "Install apify-client: pip install apify-client"
+        return ""
+
     def fetch(
         self,
         query: str,
         location: str = "",
         limit: int = 25,
     ) -> Iterable[Job]:
-        if not self.token:
-            raise RuntimeError(
-                "LinkedIn source needs an Apify token. Set the "
-                "APIFY_API_TOKEN environment variable."
-            )
-        try:
-            from apify_client import ApifyClient
-        except ImportError as exc:  # pragma: no cover - optional dep
-            raise RuntimeError(
-                "The 'linkedin' source requires apify-client. "
-                "Install it with: pip install apify-client"
-            ) from exc
+        problem = self.setup_problem()
+        if problem:
+            raise RuntimeError(f"LinkedIn isn't set up yet. {problem}")
+        from apify_client import ApifyClient
 
         client = ApifyClient(self.token)
         run = client.actor(ACTOR_ID).call(

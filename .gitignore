@@ -4,11 +4,13 @@ __pycache__/
 .venv/
 venv/
 *.egg-info/
+.pytest_cache/
 
 # Scraper output
 jobs.csv
 jobs.json
 *.local.*
+jobpilot.local.db*
 
 # Secrets — never commit API tokens
 .env

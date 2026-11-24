@@ -36,6 +36,36 @@ class Job:
         )
         return hashlib.sha1(basis.encode("utf-8")).hexdigest()
 
+    @classmethod
+    def from_dict(cls, data: dict) -> "Job":
+        """Rebuild a Job from :meth:`to_dict` output (or any similar dict).
+
+        Unknown keys (like ``id``) are ignored; ``tags`` may be a list or a
+        comma-separated string.
+        """
+        tags = data.get("tags") or []
+        if isinstance(tags, str):
+            tags = [t.strip() for t in tags.split(",") if t.strip()]
+
+        def text(key: str) -> str:
+            value = data.get(key)
+            return "" if value is None else str(value).strip()
+
+        job = cls(
+            title=text("title"),
+            company=text("company"),
+            location=text("location"),
+            url=text("url"),
+            source=text("source"),
+            description=text("description"),
+            salary=text("salary"),
+            tags=[str(t) for t in tags],
+            posted_at=text("posted_at"),
+        )
+        if text("scraped_at"):
+            job.scraped_at = text("scraped_at")
+        return job
+
     def to_dict(self) -> dict:
         d = asdict(self)
         d["id"] = self.id

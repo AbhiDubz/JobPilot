@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from .config import load_dotenv
 from .models import Job
 from .sources import REGISTRY, get_source
 from .storage import save
@@ -52,6 +53,7 @@ def _print_table(jobs: list[Job]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv()
     args = _build_parser().parse_args(argv)
 
     source = get_source(args.source)

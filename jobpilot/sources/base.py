@@ -18,6 +18,10 @@ class JobSource(ABC):
     #: Whether this source needs credentials (an API key/token) to run.
     requires_credentials: bool = False
 
+    def setup_problem(self) -> str:
+        """Return why this source can't run right now, or "" if it's ready."""
+        return ""
+
     @abstractmethod
     def fetch(
         self,
