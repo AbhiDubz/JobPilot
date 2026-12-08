@@ -2,12 +2,16 @@
 from __future__ import annotations
 
 from .base import JobSource
+from .greenhouse import GreenhouseSource
+from .lever import LeverSource
 from .linkedin_apify import LinkedInApifySource
 from .remoteok import RemoteOKSource
 
 #: name -> source class
-REGISTRY: dict[str, type[JobSource]] = {
+REGISTRY = {
     RemoteOKSource.name: RemoteOKSource,
+    GreenhouseSource.name: GreenhouseSource,
+    LeverSource.name: LeverSource,
     LinkedInApifySource.name: LinkedInApifySource,
 }
 

@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "jobpilot-web",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "jobpilot.web"],
-      "port": 5000
+      "name": "jobpilot-api",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["scripts/dev.sh", "--reload"],
+      "port": 8000
     }
   ]
 }

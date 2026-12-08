@@ -3,10 +3,16 @@ from __future__ import annotations
 
 import argparse
 import sys
+from typing import Optional, Sequence
 
+from .config import get_settings
 from .models import Job
 from .sources import REGISTRY, get_source
-from .storage import save
+from .storage import (
+    FileJobRepository,
+    SupabaseJobRepository,
+    SupabaseNotConfigured,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -35,10 +41,15 @@ def _build_parser() -> argparse.ArgumentParser:
         "--overwrite", action="store_true",
         help="Replace the output file instead of appending + deduping",
     )
+    p.add_argument(
+        "--supabase", action="store_true",
+        help="Store in Supabase instead of a file (needs SUPABASE_URL "
+             "and SUPABASE_SERVICE_KEY)",
+    )
     return p
 
 
-def _print_table(jobs: list[Job]) -> None:
+def _print_table(jobs: Sequence[Job]) -> None:
     if not jobs:
         print("No matching jobs found.")
         return
@@ -51,13 +62,12 @@ def _print_table(jobs: list[Job]) -> None:
     print()
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: Optional[list] = None) -> int:
     args = _build_parser().parse_args(argv)
 
     source = get_source(args.source)
     print(
-        f"Scraping '{args.query}' from {args.source} "
-        f"(limit {args.limit})...",
+        f"Scraping '{args.query}' from {args.source} (limit {args.limit})...",
         file=sys.stderr,
     )
     try:
@@ -67,10 +77,23 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     _print_table(jobs)
-    summary = save(jobs, args.output, append=not args.overwrite)
+
+    try:
+        if args.supabase:
+            repo = SupabaseJobRepository(settings=get_settings())
+        else:
+            repo = FileJobRepository(args.output, append=not args.overwrite)
+        summary = repo.save_jobs(jobs)
+    except SupabaseNotConfigured as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    except Exception as exc:
+        print(f"Error saving results: {exc}", file=sys.stderr)
+        return 1
+
     print(
-        f"Saved {summary['written']} new job(s) to {summary['path']} "
-        f"({summary['skipped']} duplicate(s) skipped).",
+        f"Saved {summary.written} new job(s) to {summary.target} "
+        f"({summary.skipped} duplicate(s) skipped).",
         file=sys.stderr,
     )
     return 0
