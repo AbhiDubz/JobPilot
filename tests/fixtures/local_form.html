@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><title>Apply — Test Co</title></head>
+<body>
+  <h1>Software Engineer</h1>
+  <form id="application">
+    <label for="first">First Name *</label>
+    <input id="first" name="first_name" type="text" required>
+
+    <label for="last">Last Name *</label>
+    <input id="last" name="last_name" type="text" required>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required>
+
+    <div class="field">
+      <div class="q">How did you hear about us?</div>
+      <input name="how_heard" type="text">
+    </div>
+
+    <label for="country">Country *</label>
+    <select id="country" name="country" required>
+      <option value="">Select...</option>
+      <option value="us">United States</option>
+      <option value="ca">Canada</option>
+    </select>
+
+    <label>
+      <input type="checkbox" name="terms" required>
+      I agree to the terms
+    </label>
+
+    <fieldset>
+      <legend>Work authorization</legend>
+      <textarea name="visa" aria-required="true"></textarea>
+    </fieldset>
+
+    <input type="file" name="resume" style="display:none" aria-label="Resume upload">
+    <button type="button" id="attach">Attach resume</button>
+
+    <input type="hidden" name="token" value="secret">
+    <button type="submit">Submit application</button>
+  </form>
+</body></html>
+<!-- Lever-style radio group: question in a sibling div, options in labels -->
+<div class="q2">Are you authorized to work in the United States?</div>
+<ul>
+  <li><label><input type="radio" name="auth" value="Yes" required><span>Yes</span></label></li>
+  <li><label><input type="radio" name="auth" value="No"><span>No</span></label></li>
+</ul>

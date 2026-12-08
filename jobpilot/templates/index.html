@@ -211,6 +211,14 @@
       el.dataset.theme = el.dataset.theme === 'dark' ? 'light' : 'dark';
     });
 
+    // FastAPI validation errors arrive as {detail: [...]}, plain ones as {detail: "..."}.
+    const detailText = (d) => {
+      const v = d && (d.detail !== undefined ? d.detail : d.error);
+      if (typeof v === 'string') return v;
+      if (Array.isArray(v)) return v.map(e => e.msg || JSON.stringify(e)).join('; ');
+      return '';
+    };
+
     const esc = (s) => (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const initials = (n) => (n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
@@ -229,7 +237,8 @@
       }
       empty.style.display = 'none';
       grid.innerHTML = jobs.map(j => {
-        const tags = (j.tags || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
+        const raw = Array.isArray(j.tags) ? j.tags : String(j.tags || '').split(',');
+        const tags = raw.map(t => String(t).trim()).filter(Boolean).slice(0, 4);
         return `<div class="card">
           <h3>${esc(j.title) || 'Untitled role'}</h3>
           <div class="co">
@@ -258,8 +267,11 @@
       try {
         const res = await fetch('/api/search?' + params);
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Search failed');
-        status.textContent = `${data.count} result${data.count === 1 ? '' : 's'} for “${query}”`;
+        if (!res.ok) throw new Error(detailText(data) || 'Search failed');
+        const stored = data.persisted
+          ? ` · ${data.persisted.written} new stored, ${data.persisted.skipped} already known`
+          : '';
+        status.textContent = `${data.count} result${data.count === 1 ? '' : 's'} for “${query}”` + stored;
         render(data.jobs);
       } catch (err) {
         grid.innerHTML = '';

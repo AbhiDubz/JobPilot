@@ -1,0 +1,28 @@
+# Copy to profile.yaml (gitignored) and fill in real values.
+# The agent uses ONLY what is in this file. A question this file does not
+# answer stops the run with `needs_human` — by design, never by accident.
+
+full_name: Alex Sample
+email: alex.sample@example.com
+phone: "+1 555 010 0100"
+location: Seattle, WA, United States
+
+links:
+  linkedin: https://www.linkedin.com/in/alex-sample-000000
+  github: https://github.com/alex-sample
+
+resume_path: ./attachments/resume.pdf
+work_authorization: >-
+  Authorized to work in the United States; does not require sponsorship.
+
+answers:
+  "How did you hear about this job?": Company careers page
+  "Why do you want to work here?": >-
+    I build data tooling and your engineering blog's posts on scaling
+    ingestion pipelines overlap directly with the systems I enjoy working on.
+
+company_overrides:
+  "Example Corp":
+    "Why do you want to work here?": >-
+      I have used Example Corp's product daily for two years and want to
+      work on the ingestion problems described in your recent blog post.

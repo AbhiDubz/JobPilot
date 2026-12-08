@@ -12,3 +12,12 @@ jobs.json
 
 # Secrets — never commit API tokens
 .env
+
+# Local virtualenv
+.venv/
+
+# Applicant data and agent state — never commit
+profile.yaml
+attachments/
+.jobpilot/
+runs/

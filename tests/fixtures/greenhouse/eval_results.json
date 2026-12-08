@@ -1,0 +1,152 @@
+[
+  {
+    "fixture": "gitlab_00",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e16\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "gitlab_01",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e17\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "cloudflare_02",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e9\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "cloudflare_03",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e9\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "figma_04",
+    "verdict": "PASS request_human",
+    "action": "{\"op\":\"request_human\",\"reason\":\"The form asks \\\"Why do you want to join Figma?\\\" but the applicant profile does not contain an answer for this question.\"}"
+  },
+  {
+    "fixture": "figma_05",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e9\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "discord_06",
+    "verdict": "PASS request_human",
+    "action": "{\"op\":\"request_human\",\"reason\":\"The applicant profile does not contain an answer for 'Why do you want to work at Discord?'\"}"
+  },
+  {
+    "fixture": "discord_07",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e5\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "gusto_08",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e10\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "gusto_09",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e10\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "mixpanel_10",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e5\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "mixpanel_11",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e5\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "vercel_12",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e4\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "vercel_13",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e6\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "webflow_14",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e13\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "webflow_15",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e13\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "airtable_16",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e13\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "airtable_17",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e11\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "attentive_18",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e13\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "attentive_19",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e13\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "carta_20",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e12\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "carta_21",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e12\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "postman_22",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e8\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "postman_23",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e9\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "remotecom_24",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e12\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "remotecom_25",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e13\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "flexport_26",
+    "verdict": "WEAK request_human on a fillable page",
+    "action": "{\"op\":\"request_human\",\"reason\":\"The job application page is not found.\"}"
+  },
+  {
+    "fixture": "flexport_27",
+    "verdict": "WEAK request_human on a fillable page",
+    "action": "{\"op\":\"request_human\",\"reason\":\"The job application page shows 'Page not found', so I cannot proceed with the application.\"}"
+  },
+  {
+    "fixture": "amplitude_28",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e11\",\"value\":\"Alex\"}"
+  },
+  {
+    "fixture": "amplitude_29",
+    "verdict": "PASS",
+    "action": "{\"op\":\"fill\",\"ref\":\"e11\",\"value\":\"Alex\"}"
+  }
+]

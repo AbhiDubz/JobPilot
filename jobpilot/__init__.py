@@ -1,7 +1,19 @@
-"""JobPilot — a small, extensible job-posting scraper."""
-from .models import Job
+"""JobPilot — job ingestion today, agentic applications in progress."""
+from .config import Settings, get_settings
+from .models import Job, SaveResult
 from .sources import REGISTRY, get_source
-from .storage import save
+from .storage import JobRepository, get_repository, save
 
-__version__ = "0.1.0"
-__all__ = ["Job", "REGISTRY", "get_source", "save", "__version__"]
+__version__ = "0.3.0"
+__all__ = [
+    "Job",
+    "JobRepository",
+    "REGISTRY",
+    "SaveResult",
+    "Settings",
+    "get_repository",
+    "get_settings",
+    "get_source",
+    "save",
+    "__version__",
+]
